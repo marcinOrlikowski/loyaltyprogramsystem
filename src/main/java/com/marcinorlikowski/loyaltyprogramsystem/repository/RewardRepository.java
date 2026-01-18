@@ -1,4 +1,7 @@
 package com.marcinorlikowski.loyaltyprogramsystem.repository;
 
-public interface RewardRepository {
+import com.marcinorlikowski.loyaltyprogramsystem.model.Reward;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface RewardRepository extends JpaRepository<Reward, Long> {
 }
