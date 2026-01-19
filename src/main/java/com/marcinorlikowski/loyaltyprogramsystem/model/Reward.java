@@ -1,5 +1,6 @@
 package com.marcinorlikowski.loyaltyprogramsystem.model;
 
+import com.marcinorlikowski.loyaltyprogramsystem.dto.UpdateRewardCommand;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -33,4 +34,11 @@ public class Reward {
     private LoyaltyProgram loyaltyProgram;
     @OneToMany(mappedBy = "reward")
     private List<PointsTransaction> pointsTransactions = new ArrayList<>();
+
+    public void updateReward(UpdateRewardCommand command, Period period) {
+        this.desc = command.desc();
+        this.priceInPoints = command.priceInPoints();
+        this.availabilityPeriod = period;
+        this.isActive = command.isActive();
+    }
 }

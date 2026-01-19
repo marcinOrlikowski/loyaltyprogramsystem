@@ -1,7 +1,7 @@
 package com.marcinorlikowski.loyaltyprogramsystem.exception;
 
 public class UserNotFoundException extends RuntimeException {
-    public UserNotFoundException(String message) {
-        super(message);
+    public UserNotFoundException() {
+        super("ERROR - User not found");
     }
 }

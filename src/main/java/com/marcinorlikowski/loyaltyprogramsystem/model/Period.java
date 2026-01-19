@@ -2,21 +2,26 @@ package com.marcinorlikowski.loyaltyprogramsystem.model;
 
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.Future;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Embeddable
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Period {
-    private final LocalDate startDate;
+    private LocalDate startDate;
     @Future
-    private final LocalDate endDate;
+    private LocalDate endDate;
 
-    public Period(LocalDate startDate, LocalDate endDate) {
-        if (startDate.isBefore(endDate)) {
+    public static Period of(LocalDate startDate, LocalDate endDate) {
+        if (startDate.isAfter(endDate)) {
             throw new IllegalArgumentException("ERROR - End date must be after start date");
         }
-        this.startDate = startDate;
-        this.endDate = endDate;
+        return new Period(startDate, endDate);
     }
 
     public boolean isNowActive() {

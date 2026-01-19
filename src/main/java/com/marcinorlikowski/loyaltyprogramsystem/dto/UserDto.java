@@ -1,4 +1,10 @@
 package com.marcinorlikowski.loyaltyprogramsystem.dto;
 
-public class UserDto {
+import java.time.LocalDateTime;
+
+public record UserDto(Long id,
+                      String firstName,
+                      String lastName,
+                      String email,
+                      LocalDateTime registrationDate) {
 }

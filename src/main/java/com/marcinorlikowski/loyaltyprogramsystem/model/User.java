@@ -1,5 +1,6 @@
 package com.marcinorlikowski.loyaltyprogramsystem.model;
 
+import com.marcinorlikowski.loyaltyprogramsystem.dto.UpdateUserCommand;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -35,4 +36,10 @@ public class User {
     private LocalDateTime registrationDate;
     @OneToMany(mappedBy = "user")
     private List<Membership> memberships = new ArrayList<>();
+
+    public void updatePatient(UpdateUserCommand command) {
+        this.firstName = command.firstName();
+        this.lastName = command.lastName();
+        this.email = command.email();
+    }
 }

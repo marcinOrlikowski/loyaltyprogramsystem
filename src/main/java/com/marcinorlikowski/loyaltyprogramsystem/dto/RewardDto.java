@@ -1,4 +1,11 @@
 package com.marcinorlikowski.loyaltyprogramsystem.dto;
 
-public class RewardDto {
+public record RewardDto(
+        Long id,
+        String name,
+        String desc,
+        int priceInPoints,
+        PeriodDto availabilityPeriod,
+        boolean isActive
+) {
 }

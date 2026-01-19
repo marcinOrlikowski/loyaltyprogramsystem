@@ -1,5 +1,6 @@
 package com.marcinorlikowski.loyaltyprogramsystem.model;
 
+import com.marcinorlikowski.loyaltyprogramsystem.dto.UpdateCampaignCommand;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,10 +23,17 @@ public class Campaign {
     private String description;
     @Embedded
     private Period activityPeriod;
-    private float multiplier;
-    private int extraPoints;
+    private float multiplier = DEFAULT_MULTIPLIER;
+    private int extraPoints = DEFAULT_EXTRA_POINTS;
     @Enumerated(value = EnumType.STRING)
     private EarningEventType targetEventType;
     @ManyToOne
     private LoyaltyProgram loyaltyProgram;
+
+    public void updateCampaign(UpdateCampaignCommand command, Period period) {
+        this.description = command.description();
+        this.activityPeriod = period;
+        this.multiplier = command.multiplier();
+        this.extraPoints = command.extraPoints();
+    }
 }

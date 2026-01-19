@@ -1,4 +1,12 @@
 package com.marcinorlikowski.loyaltyprogramsystem.dto;
 
-public class EarningRuleDto {
+import com.marcinorlikowski.loyaltyprogramsystem.model.EarningEventType;
+
+public record EarningRuleDto(
+        Long id,
+        String name,
+        EarningEventType earningEventType,
+        int numberOfPoints,
+        boolean isActive
+) {
 }

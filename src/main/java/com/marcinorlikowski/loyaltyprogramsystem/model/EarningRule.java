@@ -1,5 +1,6 @@
 package com.marcinorlikowski.loyaltyprogramsystem.model;
 
+import com.marcinorlikowski.loyaltyprogramsystem.dto.UpdateEarningRuleCommand;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
@@ -25,4 +26,11 @@ public class EarningRule {
     private boolean isActive;
     @ManyToOne
     private LoyaltyProgram loyaltyProgram;
+
+    public void updateEarningRule(UpdateEarningRuleCommand command) {
+        this.name = command.name();
+        this.earningEventType = command.earningEventType();
+        this.numberOfPoints = command.numberOfPoints();
+        this.isActive = command.isActive();
+    }
 }

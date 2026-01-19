@@ -1,6 +1,6 @@
 package com.marcinorlikowski.loyaltyprogramsystem.model;
 
-import jakarta.annotation.Nullable;
+import com.marcinorlikowski.loyaltyprogramsystem.dto.UpdateLoyaltyProgramCommand;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -27,9 +27,15 @@ public class LoyaltyProgram {
     private String description;
     private Period validityPeriod;
     @OneToMany(mappedBy = "loyaltyProgram")
-    private List<Membership> members = new ArrayList<>();
+    private List<Membership> memberships = new ArrayList<>();
     @OneToMany(mappedBy = "loyaltyProgram", cascade = CascadeType.ALL)
     private List<EarningRule> earningRules = new ArrayList<>();
     @OneToMany(mappedBy = "loyaltyProgram", cascade = CascadeType.ALL)
     private List<Reward> rewards = new ArrayList<>();
+
+    public void updateLoyaltyProgram(UpdateLoyaltyProgramCommand command, Period period) {
+        this.name = command.name();
+        this.description = command.description();
+        this.validityPeriod = period;
+    }
 }
